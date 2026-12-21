@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نرد · اختبار رجّ النرد: محاكاة فيزيائية وتوقّع بالصوت — Eng Amer Karim</title>
+<meta name="description" content="معمل رجّ النرد: الميكروفون بيسمع ضربات الكوب، ١٢٨ محاكاة فيزيائية للمكعب بتحسب احتمال كل وش، والكاميرا بتقرأ الرقم اللي وقع فعلًا، والموقع بيسجل نسبة إصابته بصدق مقابل فرصة الصدفة ١٦٫٧٪. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="نرد · اختبار رجّ النرد — Eng Amer Karim">
+<meta property="og:description" content="صوت الرجّة بيحرّك المحاكاة، ١٢٨ محاكاة بتطلع الاحتمال، والكاميرا بتقرأ النتيجة الحقيقية.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Nard/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of hundreds of public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Rigid body dynamics",
+    "Monte Carlo methods",
+    "Computer vision",
+    "Web Audio API",
+    "Educational technology"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --paper:#f4f1ea; --paper2:#efeae0; --card:#fbf9f4; --line:#d8d2c4; --line2:#c3bba9;
+  --ink:#1d1c19; --mut:#6d675c; --teal:#1f8f7a; --teal2:#d9efe9; --purple:#6b5bd6; --orange:#d9762b;
+  --gold:#b8860b; --green:#2f8a4f; --red:#b8432f; --mono:"Consolas","SFMono-Regular","Courier New",monospace;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1200px 600px at 80% -10%,#fbf8f1 0%,var(--paper) 60%) fixed;
+  color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.7;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0 0 .45em;line-height:1.3}
+a{color:#155f52;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px}
+.badge{border:1px solid var(--teal);color:#155f52;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:700}
+nav{margin-inline-start:auto;display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap}
+nav a{color:var(--mut)}nav a:hover{color:var(--ink)}
+.hero{padding:22px 0 8px}
+h1{font-size:clamp(1.6rem,4.2vw,2.3rem)}
+.sub{color:var(--mut);max-width:70ch;margin:0 0 14px}
+.statusbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:.86rem}
+.chip{background:var(--teal2);border:1px solid #b7ded3;color:#155f52;border-radius:999px;padding:2px 11px;font-weight:700}
+.chip.warn{background:#f7e6cf;border-color:#e2c79b;color:#8a5a13}
+.chip.bad{background:#f6ddd7;border-color:#e0b6ab;color:#8f3524}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.82rem;color:#4a453c}
+.tag{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;position:relative}
+.phead{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.8rem;color:var(--mut);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.dot.sim{background:var(--orange)}
+.phead .right{margin-inline-start:auto;font-family:var(--mono);font-size:.74rem;font-weight:400}
+#stage{width:100%;height:420px;background:#f7f4ec;border:1px solid var(--line);border-radius:8px;display:block}
+.realbox{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9e4d8;height:420px}
+#cam{width:100%;height:100%;object-fit:cover;display:block}
+.camoff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:#5d574c;text-align:center;padding:18px;font-size:.9rem}
+.camtag{position:absolute;inset-inline-start:8px;top:8px;background:rgba(255,255,255,.9);border:1px solid var(--line);
+  border-radius:6px;padding:1px 8px;font-family:var(--mono);font-size:.74rem}
+.dist{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 0}
+.face{background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center}
+.face .n{font-family:var(--mono);font-size:.74rem;color:var(--mut)}
+.face .p{font-weight:800;font-size:1rem;font-family:var(--mono);direction:ltr}
+.face .c{font-family:var(--mono);font-size:.66rem;color:var(--mut)}
+.face.top{background:#e2f3ec;border-color:#8fcbb9;box-shadow:inset 0 -3px 0 var(--teal)}
+.face.hit{outline:2px solid var(--gold);outline-offset:1px}
+.reads{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.facebtns{display:flex;gap:5px}
+.fbtn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-family:var(--mono);
+  font-weight:700;cursor:pointer;color:var(--ink)}
+.fbtn:hover{border-color:var(--teal)}
+.fbtn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+button.act{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;
+  cursor:pointer;color:var(--ink)}
+button.act:hover{border-color:var(--teal)}
+button.act.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+button.act.primary:hover{background:#1a7c69}
+button.act.ghost{background:transparent}
+button.act[disabled]{opacity:.45;cursor:not-allowed}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.controls .sep{flex:1}
+select.act{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 10px;font:inherit}
+.timeline{margin-top:14px;padding:10px 12px 6px}
+#tl{width:100%;height:150px;display:block}
+.legend{display:flex;gap:16px;font-size:.76rem;color:var(--mut);flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+section{padding:26px 0 4px}
+h2{font-size:1.3rem;border-top:1px solid var(--line);padding-top:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .lab{font-size:.8rem;color:var(--mut)}
+.kpi .val{font-family:var(--mono);font-size:1.5rem;font-weight:800;direction:ltr}
+.kpi .hint{font-size:.76rem;color:var(--mut)}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.rcell{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:center}
+.rcell .k{font-size:.8rem;color:var(--mut)}
+.rcell .v{font-family:var(--mono);font-size:2rem;font-weight:800;direction:ltr}
+.rcell.pred{background:#f3f7ee;border-color:#c8dcc0}
+.rcell.actual{background:#fdf3ea;border-color:#e6cdb4}
+.rcell.verdict{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.rcell.verdict .v{font-size:1.15rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px;background:var(--card)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
+th{background:var(--paper2);font-size:.78rem;color:var(--mut)}
+td.mono,th.mono{font-family:var(--mono);direction:ltr}
+.empty{color:var(--mut);font-size:.86rem;padding:10px 0}
+.note{background:#f1f6f2;border:1px solid #cfe3d6;border-inline-start:3px solid var(--green);border-radius:8px;
+  padding:10px 13px;font-size:.88rem;color:#31543f;margin-top:12px}
+.warn{background:#fdf2e4;border-color:#e8cfae;border-inline-start-color:var(--orange);color:#7a4a15}
+ol.steps{color:#3c382f;padding-inline-start:22px}
+ol.steps li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 34px;color:var(--mut);font-size:.86rem}
+footer a{color:#155f52;margin-inline-end:14px}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .cards,.result{grid-template-columns:1fr}
+  #stage,.realbox{height:340px}
+  #tl{height:130px}
+}
+@media(max-width:430px){
+  .wrap{padding:0 12px}
+  #stage,.realbox{height:290px}
+  .fbtn{width:32px;height:32px}
+  nav{font-size:.84rem;gap:10px}
+  .dist{gap:4px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand"><span>Eng Amer Karim</span><span class="badge">معمل النرد</span></div>
+    <nav>
+      <a href="#lab">المعمل</a>
+      <a href="#stats">النتايج</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="docs.html">التوثيق</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="lab">
+    <h1>اختبار رجّ النرد</h1>
+    <p class="sub">الميكروفون بيسمع ضربات الكوب، ١٢٨ محاكاة فيزيائية بتتحرّك بنفس الضربات عشان تحسب احتمال كل وش، والكاميرا بتقرأ الرقم اللي وقع فعلًا. بعد كل جولة الموقع بيقارن توقّعه بالحقيقة وبيسجّل نسبته هو — مش بيدّعي إنه بيعرف الغيب.</p>
+
+    <div class="statusbar">
+      <span class="chip" id="chipState">جاهز</span>
+      <span class="mono tag" id="clock">0.00 s</span>
+      <span class="mono">الضربات <b id="hitCount">0</b></span>
+      <span class="mono">المحاكيات <b id="simCount">128</b></span>
+      <span class="mono">الوجه اللي بيبدأ عليه <b id="startFace">3</b></span>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="phead"><span class="dot"></span> الحقيقي <span class="right">كاميرا · قراءة بكسلات</span></div>
+        <div class="realbox">
+          <video id="cam" playsinline muted autoplay></video>
+          <div class="camoff" id="camOff">
+            <b>الكاميرا مقفولة</b>
+            <span>افتحها عشان تقرأ الرقم اللي وقع، أو اكتبه بإيدك من الأزرار تحت.</span>
+            <button class="act primary" id="btnCam">افتح الكاميرا</button>
+          </div>
+          <span class="camtag" id="camTag">الكاميرا: مقفولة</span>
+        </div>
+        <div class="reads">
+          <button class="act" id="btnRead" disabled>اقرأ النرد من الكاميرا</button>
+          <span class="mono" id="readOut">—</span>
+        </div>
+        <div class="reads">
+          <span class="mono">الرقم اللي وقع:</span>
+          <div class="facebtns" id="actualBtns"></div>
+          <span class="mono" id="actualOut">—</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="phead"><span class="dot sim"></span> المحاكاة 3D <span class="right" id="simMeta">بذرة ثابتة · جولة ١</span></div>
+        <canvas id="stage"></canvas>
+        <div class="dist" id="dist"></div>
+      </div>
+    </div>
+
+    <div class="panel timeline">
+      <canvas id="tl"></canvas>
+      <div class="legend">
+        <span><i style="background:#1f8f7a"></i>الصوت الحقيقي</span>
+        <span><i style="background:#6b5bd6"></i>ضربات مكتشفة</span>
+        <span><i style="background:#d9762b"></i>تلامسات المحاكاة</span>
+        <span class="mono" id="tlInfo">٠ ضربة · ٠ تلامس</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="act primary" id="btnShake">ابدأ الرجّ بالميكروفون</button>
+      <button class="act" id="btnTap">رجّة بدون ميكروفون</button>
+      <button class="act ghost" id="btnStop" disabled>وقّف</button>
+      <span class="sep"></span>
+      <label class="mono" for="selSims">محاكيات</label>
+      <select class="act" id="selSims">
+        <option value="32">32</option>
+        <option value="64">64</option>
+        <option value="128" selected>128</option>
+      </select>
+      <label class="mono" for="selStart">يبدأ على (للعرض)</label>
+      <select class="act" id="selStart">
+        <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+      </select>
+      <button class="act ghost" id="btnMute">الصوت: شغال</button>
+    </div>
+    <div class="note" id="modeNote">الميكروفون والكاميرا بيشتغلوا جوه المتصفح بس — مفيش أي صوت أو صورة بتترفع لأي سيرفر.</div>
+  </section>
+
+  <section id="stats">
+    <h2>النتيجة</h2>
+    <div class="result">
+      <div class="rcell pred"><div class="k">توقّع المحاكاة</div><div class="v" id="vPred">—</div><div class="k" id="vPredSub">لسه مفيش رجّة</div></div>
+      <div class="rcell actual"><div class="k">الرقم الحقيقي</div><div class="v" id="vReal">—</div><div class="k" id="vRealSub">اقراه من الكاميرا أو اكتبه</div></div>
+      <div class="rcell verdict"><div class="k">الحكم</div><div class="v" id="vVerdict">—</div><div class="k" id="vVerdictSub">بيتحدد بعد الجولة</div></div>
+    </div>
+
+    <div class="cards">
+      <div class="kpi"><div class="lab">جولات اتسجلت</div><div class="val" id="kRounds">0</div><div class="hint">على الجهاز ده بس</div></div>
+      <div class="kpi"><div class="lab">توقّعات صح</div><div class="val" id="kHits">0</div><div class="hint">لما أعلى احتمال يطلع هو الرقم الحقيقي</div></div>
+      <div class="kpi"><div class="lab">نسبة الإصابة</div><div class="val" id="kRate">—</div><div class="hint">فرصة الصدفة: ١٦٫٧٪ (١ من ٦)</div></div>
+    </div>
+
+    <div class="note" id="statsNote">لسه مفيش جولات. نسبة الإصابة بتظهر بعد أول جولة، وبتتقارن بفرصة الصدفة اللي هي ١٦٫٧٪ — لو قريبة منها يبقى المحاكاة مش بتتوقع أكتر من العشوائي، وده متوقع في نرد حقيقي.</div>
+
+    <h3 style="margin-top:20px;font-size:1.02rem">سجل الجولات</h3>
+    <div id="roundsWrap"><div class="empty">مفيش جولات مسجلة.</div></div>
+    <div class="controls"><button class="act ghost" id="btnReset">صفّر السجل</button></div>
+  </section>
+
+  <section id="how">
+    <h2>إزاي بيشتغل</h2>
+    <ol class="steps">
+      <li><b>اسمع:</b> الميكروفون بيسجل الصوت، والموقع بيكشف لحظات الضرب (onset detection) من طاقة الصوت — دي الضربات اللي بتظهر بالبنفسجي في الشريط تحت.</li>
+      <li><b>حرّك:</b> كل ضربة بتحرّك المكعب جوه الكوب في كل محاكاة بدفعة مختلفة شوية، فالمحاكيات بتفترق عن بعض.</li>
+      <li><b>احسب:</b> كل محاكاة بتشتغل بخطوة ١/٢٤٠ ثانية بجاذبية وتصادم بالدفع (impulse) واحتكاك. لما المكعب يستقر بنعرف الوش اللي فوق من اتجاهه.</li>
+      <li><b>توقّع:</b> الوش اللي طلع فوق في أكبر عدد من المحاكيات هو التوقّع، ونسبته هي «الثقة».</li>
+      <li><b>اقرا الحقيقة:</b> الكاميرا بتدوّر على وش النرد وبتعدّ النقط، أو انت بتكتب الرقم. وبعدها المقارنة والتسجيل.</li>
+    </ol>
+    <div class="note warn">المحاكاة تقريبية ومش بتعرف الرقم اللي هيقع. الفيديو اللي اتبنت منه الفكرة كان بيوري تطابق، لكن جولة واحدة متطابقة مش دليل على توقّع حقيقي. الموقع بيسجّل نسبة إصابته بصدق عشان تشوف ده بنفسك.</div>
+    <p><a href="docs.html">التوثيق الكامل: المعادلات، اللي حقيقي واللي تقديري، والاختبارات ←</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div><a href="https://eng-amer-karim.vercel.app/">الموقع الشخصي</a><a href="docs.html">التوثيق</a><a href="README.md">README</a><a href="https://github.com/amerkarimhm/Eng-Amer-Karim-Nard">الكود</a></div>
+  <div style="margin-top:8px">Eng Amer Karim — كل الحسابات والقراءات بتشتغل جوه المتصفح، ومفيش أي بيانات بتتسجل على سيرفر.</div>
+</footer>
+
+<script id="app">
+/* نرد — معمل رجّ النرد · Eng Amer Karim
+   محاكاة فيزيائية بالدفع + كشف ضربات من الصوت + قراءة النرد من الكاميرا.
+   كل الحساب في المتصفح. مفيش أي إرسال لأي سيرفر. */
+(() => {
+'use strict';
+
+/* ---------------- أدوات رياضية ---------------- */
+const clamp = (v,a,b) => v<a?a:(v>b?b:v);
+const TAU = Math.PI*2;
+
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a>>>15, 1|a);
+    t = t + Math.imul(t ^ t>>>7, 61|t) ^ t;
+    return ((t ^ t>>>14) >>> 0) / 4294967296;
+  };
+}
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const vmul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const vlen=a=>Math.hypot(a[0],a[1],a[2]);
+const vnorm=a=>{const l=vlen(a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+
+function qmul(a,b){
+  return [
+    a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+    a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+    a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+    a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]
+  ];
+}
+function qnorm(q){
+  const l=Math.hypot(q[0],q[1],q[2],q[3])||1;
+  return [q[0]/l,q[1]/l,q[2]/l,q[3]/l];
+}
+function qrot(q,v){
+  const [x,y,z,w]=q;
+  const ix =  w*v[0] + y*v[2] - z*v[1];
+  const iy =  w*v[1] + z*v[0] - x*v[2];
+  const iz =  w*v[2] + x*v[1] - y*v[0];
+  const iw = -x*v[0] - y*v[1] - z*v[2];
+  return [
+    ix*w + iw*-x + iy*-z - iz*-y,
+    iy*w + iw*-y + iz*-x - ix*-z,
+    iz*w + iw*-z + ix*-y - iy*-x
+  ];
+}
+function qAxis(axis,ang){
+  const h=ang/2, s=Math.sin(h);
+  return qnorm([axis[0]*s, axis[1]*s, axis[2]*s, Math.cos(h)]);
+}
+function qFromTo(a,b){
+  a=vnorm(a); b=vnorm(b);
+  const d=dot(a,b);
+  if(d>0.99999) return [0,0,0,1];
+  if(d<-0.99999){
+    let ax=cross(a,[1,0,0]);
+    if(vlen(ax)<1e-6) ax=cross(a,[0,0,1]);
+    return qAxis(vnorm(ax),Math.PI);
+  }
+  const c=cross(a,b);
+  return qnorm([c[0],c[1],c[2],1+d]);
+}
+
+/* ---------------- هندسة النرد ---------------- */
+const A = 0.5;                 // نصف ضلع المكعب
+const INV_I = 3/(2*A*A);       // عزم قصور مكعب منتظم كتلته ١: I = 2a²/3
+
+// أوجه النرد: كل وش له اتجاهه في الإحداثيات المحلية، وأساسه، وعدد نقطة
+const FACES = [
+  {num:1, n:[0, 1,0], u:[1,0,0], v:[0,0,1]},
+  {num:6, n:[0,-1,0], u:[1,0,0], v:[0,0,-1]},
+  {num:2, n:[ 1,0,0], u:[0,0,-1], v:[0,1,0]},
+  {num:5, n:[-1,0,0], u:[0,0,1], v:[0,1,0]},
+  {num:3, n:[0,0, 1], u:[1,0,0], v:[0,1,0]},
+  {num:4, n:[0,0,-1], u:[-1,0,0], v:[0,1,0]}
+];
+const PIPS = {
+  1:[[0,0]],
+  2:[[-.45,-.45],[.45,.45]],
+  3:[[-.45,-.45],[0,0],[.45,.45]],
+  4:[[-.45,-.45],[-.45,.45],[.45,-.45],[.45,.45]],
+  5:[[-.45,-.45],[-.45,.45],[0,0],[.45,-.45],[.45,.45]],
+  6:[[-.45,-.55],[-.45,0],[-.45,.55],[.45,-.55],[.45,0],[.45,.55]]
+};
+
+const CFG = {
+  cupR: 1.75, cupH: 1.85, a: A,
+  g: 9.81, e: 0.42, mu: 0.45,
+  dt: 1/240
+};
+
+function topFace(q){
+  let best=-2, num=1;
+  for(const f of FACES){
+    const w = qrot(q, f.n);
+    if(w[1] > best){ best = w[1]; num = f.num; }
+  }
+  return num;
+}
+
+function newSim(rng, startNum, seed){
+  // اتجاه ابتدائي عشوائي بالكامل: الرجّة الحقيقية بتمسح أي أثر لوش البداية
+  const u1=rng(), u2=rng()*TAU, u3=rng()*TAU;
+  const q = qnorm([
+    Math.sqrt(1-u1)*Math.sin(u2),
+    Math.sqrt(1-u1)*Math.cos(u2),
+    Math.sqrt(u1)*Math.sin(u3),
+    Math.sqrt(u1)*Math.cos(u3)
+  ]);
+  const r = CFG.cupR*0.45*rng();
+  const ang = rng()*TAU;
+  return {
+    p:[Math.cos(ang)*r, 1.05 + rng()*0.35, Math.sin(ang)*r],
+    v:[(rng()*2-1)*0.25, 0, (rng()*2-1)*0.25],
+    q,
+    w:[(rng()*2-1)*2,(rng()*2-1)*2,(rng()*2-1)*2],
+    settled:false, settleT:0, contacts:0, face:startNum, seed
+  };
+}
+
+const CORNERS = [];
+for(const sx of [-1,1]) for(const sy of [-1,1]) for(const sz of [-1,1]) CORNERS.push([sx*A,sy*A,sz*A]);
+
+function resolveContact(s, r, n, pen, out){
+  // تصحيح الموضع
+  s.p[0]+=n[0]*pen; s.p[1]+=n[1]*pen; s.p[2]+=n[2]*pen;
+  const vp = vadd(s.v, cross(s.w, r));            // سرعة نقطة التلامس
+  const vn = dot(vp, n);
+  if(vn >= 0) return;
+  const e = Math.abs(vn) < 0.55 ? 0 : CFG.e;
+  const rn = cross(r,n);
+  const denom = 1 + dot(rn,rn)*INV_I;
+  const j = -(1+e)*vn/denom;
+  s.v = vadd(s.v, vmul(n,j));
+  s.w = vadd(s.w, vmul(cross(r, vmul(n,j)), INV_I));
+  // احتكاك
+  const vt = vsub(vp, vmul(n, vn));
+  const vtl = vlen(vt);
+  if(vtl > 1e-4){
+    const t = vmul(vt, -1/vtl);
+    const rt = cross(r,t);
+    const denomT = 1 + dot(rt,rt)*INV_I;
+    let jt = vtl/denomT;
+    const maxJ = CFG.mu*Math.abs(j);
+    if(jt > maxJ) jt = maxJ;
+    s.v = vadd(s.v, vmul(t,jt));
+    s.w = vadd(s.w, vmul(cross(r, vmul(t,jt)), INV_I));
+  }
+  s.contacts++;
+  if(out) out.contacts++;
+}
+
+function stepSim(s, dt, out){
+  if(s.settled) return;
+  s.v[1] -= CFG.g*dt;
+  s.p[0]+=s.v[0]*dt; s.p[1]+=s.v[1]*dt; s.p[2]+=s.v[2]*dt;
+  // تكامل الكواتيرنيون: dq = 0.5 * w(0) * q
+  const wq = qmul([s.w[0],s.w[1],s.w[2],0], s.q);
+  s.q = qnorm([
+    s.q[0]+0.5*wq[0]*dt,
+    s.q[1]+0.5*wq[1]*dt,
+    s.q[2]+0.5*wq[2]*dt,
+    s.q[3]+0.5*wq[3]*dt
+  ]);
+  // تخميد خفيف
+  const dv = 1 - 0.04*dt, dw = 1 - 0.12*dt;
+  s.v[0]*=dv; s.v[1]*=dv; s.v[2]*=dv;
+  s.w[0]*=dw; s.w[1]*=dw; s.w[2]*=dw;
+
+  for(let i=0;i<8;i++){
+    const r = qrot(s.q, CORNERS[i]);
+    const wp = vadd(s.p, r);
+    // أرضية
+    if(wp[1] < 0){
+      resolveContact(s, r, [0,1,0], -wp[1], out);
+    }
+    // جدار الكوب
+    const rd = Math.hypot(wp[0], wp[2]);
+    if(rd > CFG.cupR){
+      const n = [-wp[0]/rd, 0, -wp[2]/rd];
+      resolveContact(s, r, n, rd-CFG.cupR, out);
+    }
+    // غطاء (الكوب مقفول في المحاكاة عشان المكعب ميهربش)
+    if(wp[1] > CFG.cupH){
+      resolveContact(s, r, [0,-1,0], wp[1]-CFG.cupH, out);
+    }
+  }
+
+  const sp = vlen(s.v), sw = vlen(s.w);
+  if(sp < 0.2 && sw < 1.4 && s.p[1] < A*1.7){
+    s.settleT += dt;
+    if(s.settleT > 0.3){ s.settled = true; s.face = topFace(s.q); }
+  } else {
+    s.settleT = 0;
+  }
+}
+
+function kickSim(s, rng, power){
+  if(s.settled) return;
+  const k = power || 1;
+  s.v[0] += (rng()*2-1)*1.5*k;
+  s.v[1] += (1.2 + rng()*2.0)*k;
+  s.v[2] += (rng()*2-1)*1.5*k;
+  s.w[0] += (rng()*2-1)*20*k;
+  s.w[1] += (rng()*2-1)*20*k;
+  s.w[2] += (rng()*2-1)*20*k;
+  const sp = vlen(s.v);
+  if(sp > 9){ s.v = vmul(s.v, 9/sp); }
+  const sw = vlen(s.w);
+  if(sw > 45){ s.w = vmul(s.w, 45/sw); }
+  s.settleT = 0;
+}
+
+/* ---------------- المشهد (كانفاس ٢د بمُسقط منظوري) ---------------- */
+const stage = document.getElementById('stage');
+const sctx = stage.getContext('2d');
+const CAM = { pos:[0, 3.0, 4.15], target:[0, 0.78, 0], fov: 42 };
+
+let view = null;
+function setupCamera(w,h){
+  const fwd = vnorm(vsub(CAM.target, CAM.pos));
+  const right = vnorm(cross(fwd,[0,1,0]));
+  const up = cross(right, fwd);
+  const f = (h/2)/Math.tan(CAM.fov*Math.PI/360);
+  view = {fwd,right,up,f,cx:w/2,cy:h/2};
+}
+function project(p){
+  const d = vsub(p, CAM.pos);
+  const z = dot(d, view.fwd);
+  if(z < 0.05) return null;
+  const x = dot(d, view.right);
+  const y = dot(d, view.up);
+  return [view.cx + x*view.f/z, view.cy - y*view.f/z, z];
+}
+function resizeStage(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const r = stage.getBoundingClientRect();
+  stage.width = Math.max(1, Math.round(r.width*dpr));
+  stage.height = Math.max(1, Math.round(r.height*dpr));
+  sctx.setTransform(dpr,0,0,dpr,0,0);
+  setupCamera(r.width, r.height);
+}
+
+function drawRing(y, color, width, dash){
+  sctx.beginPath();
+  const N = 64;
+  let started = false;
+  for(let i=0;i<=N;i++){
+    const a = i/N*TAU;
+    const p = project([Math.cos(a)*CFG.cupR, y, Math.sin(a)*CFG.cupR]);
+    if(!p){ started=false; continue; }
+    if(!started){ sctx.moveTo(p[0],p[1]); started=true; } else sctx.lineTo(p[0],p[1]);
+  }
+  sctx.strokeStyle=color; sctx.lineWidth=width;
+  if(dash) sctx.setLineDash(dash); else sctx.setLineDash([]);
+  sctx.stroke();
+  sctx.setLineDash([]);
+}
+
+function drawGround(){
+  sctx.lineWidth = 1;
+  sctx.strokeStyle = 'rgba(120,112,96,.18)';
+  for(let i=-4;i<=4;i++){
+    const a = project([i*0.8,0,-3.2]), b = project([i*0.8,0,3.2]);
+    if(a&&b){ sctx.beginPath(); sctx.moveTo(a[0],a[1]); sctx.lineTo(b[0],b[1]); sctx.stroke(); }
+    const c = project([-3.2,0,i*0.8]), d = project([3.2,0,i*0.8]);
+    if(c&&d){ sctx.beginPath(); sctx.moveTo(c[0],c[1]); sctx.lineTo(d[0],d[1]); sctx.stroke(); }
+  }
+}
+
+function drawCup(rimOffset){
+  // جسم الكوب
+  for(let i=0;i<12;i++){
+    const a = i/12*TAU;
+    const x = Math.cos(a)*CFG.cupR, z = Math.sin(a)*CFG.cupR;
+    const p1 = project([x,0,z]), p2 = project([x,CFG.cupH,z]);
+    if(p1&&p2){
+      sctx.beginPath(); sctx.moveTo(p1[0],p1[1]); sctx.lineTo(p2[0],p2[1]);
+      sctx.strokeStyle='rgba(112,103,86,.5)'; sctx.lineWidth=1.1; sctx.stroke();
+    }
+  }
+  drawRing(0,'rgba(112,103,86,.6)',1.5);
+  drawRing(CFG.cupH,'rgba(217,118,43,.75)',2,[6,5]);
+  // الوش الداخلي للكوب (شفاف)
+  sctx.beginPath();
+  const N=48;
+  for(let i=0;i<=N;i++){
+    const a=i/N*TAU;
+    const p=project([Math.cos(a)*CFG.cupR, 0.02, Math.sin(a)*CFG.cupR]);
+    if(p){ if(i===0) sctx.moveTo(p[0],p[1]); else sctx.lineTo(p[0],p[1]); }
+  }
+  sctx.fillStyle='rgba(226,219,203,.5)';
+  sctx.fill();
+  // علامة حافة الكوب
+  if(rimOffset){
+    const p = project([rimOffset[0], CFG.cupH, rimOffset[1]]);
+    if(p){
+      sctx.beginPath(); sctx.arc(p[0],p[1],3.5,0,TAU);
+      sctx.fillStyle='#d9762b'; sctx.fill();
+    }
+  }
+}
+
+function drawShadow(s){
+  const p = project([s.p[0], 0.005, s.p[2]]);
+  if(!p) return;
+  const rad = clamp(320/p[2], 6, 46);
+  const g = sctx.createRadialGradient(p[0],p[1],0,p[0],p[1],rad);
+  g.addColorStop(0,'rgba(70,62,48,.28)');
+  g.addColorStop(1,'rgba(70,62,48,0)');
+  sctx.fillStyle=g;
+  sctx.beginPath(); sctx.ellipse(p[0],p[1],rad,rad*0.45,0,0,TAU); sctx.fill();
+}
+function drawDie(s, highlight){
+  const camPos = CAM.pos;
+  const faces = [];
+  for(const f of FACES){
+    const wn = qrot(s.q, f.n);
+    const wc = vadd(s.p, vmul(wn, A));
+    const toCam = vsub(camPos, wc);
+    if(dot(wn, toCam) <= 0) continue;   // الوش بعيد عن الكاميرا
+    const cu = qrot(s.q, f.u), cv = qrot(s.q, f.v);
+    const corners = [
+      vadd(vadd(wc, vmul(cu, -A)), vmul(cv, -A)),
+      vadd(vadd(wc, vmul(cu,  A)), vmul(cv, -A)),
+      vadd(vadd(wc, vmul(cu,  A)), vmul(cv,  A)),
+      vadd(vadd(wc, vmul(cu, -A)), vmul(cv,  A))
+    ].map(project);
+    if(corners.some(c=>!c)) continue;
+    faces.push({f, wc, cu, cv, corners, depth: dot(vsub(wc,camPos), vsub(wc,camPos))});
+  }
+  faces.sort((a,b)=>b.depth-a.depth);
+  for(const F of faces){
+    sctx.beginPath();
+    sctx.moveTo(F.corners[0][0],F.corners[0][1]);
+    for(let i=1;i<4;i++) sctx.lineTo(F.corners[i][0],F.corners[i][1]);
+    sctx.closePath();
+    sctx.fillStyle = highlight ? '#fffdf6' : '#fdfaf2';
+    sctx.fill();
+    sctx.strokeStyle = '#2a2823'; sctx.lineWidth = 1.6; sctx.stroke();
+    // النقط
+    for(const [pu,pv] of PIPS[F.f.num]){
+      const wp = vadd(vadd(F.wc, vmul(F.cu, pu*A*0.62)), vmul(F.cv, pv*A*0.62));
+      const pr = project(wp);
+      if(!pr) continue;
+      const rad = clamp(90/pr[2], 1.6, 7.5);
+      sctx.beginPath(); sctx.arc(pr[0],pr[1],rad,0,TAU);
+      sctx.fillStyle='#211f1b'; sctx.fill();
+    }
+  }
+}
+
+function drawTrail(trail){
+  if(!trail || trail.length<2) return;
+  sctx.beginPath();
+  let started=false;
+  for(const p of trail){
+    const q = project(p);
+    if(!q){ started=false; continue; }
+    if(!started){ sctx.moveTo(q[0],q[1]); started=true; } else sctx.lineTo(q[0],q[1]);
+  }
+  sctx.strokeStyle='rgba(217,118,43,.85)';
+  sctx.lineWidth=1.8; sctx.stroke();
+}
+
+function render(state){
+  const r = stage.getBoundingClientRect();
+  sctx.clearRect(0,0,r.width,r.height);
+  drawGround();
+  drawCup(state.rim);
+  if(state.trail) drawTrail(state.trail);
+  if(state.sim){ drawShadow(state.sim); drawDie(state.sim, state.highlight); }
+}
+
+/* ---------------- حالة المحاكاة ---------------- */
+const S = {
+  sims: [], seed: 1, startFace: 3, running: false, mode: 'idle',
+  simTime: 0, lastHit: 0, hits: [], contacts: [], trail: [],
+  finished: false, dist: null, predicted: null, confidence: 0,
+  actual: null, roundLogged: false, muted: false, rim: null,
+  simCount: 128
+};
+
+function buildSims(){
+  const rng = mulberry32(S.seed);
+  S.sims = [];
+  for(let i=0;i<S.simCount;i++){
+    S.sims.push(newSim(rng, S.startFace, S.seed + i*7919));
+  }
+  // مشهد ساكن قبل الرجّة (مش من ضمن المحاكيات)
+  const face = FACES.find(f=>f.num===S.startFace) || FACES[4];
+  S.preview = {
+    p:[0, A, 0], v:[0,0,0], w:[0,0,0],
+    q: qmul(qAxis([0,1,0], 0.5), qFromTo(face.n, [0,1,0])),
+    settled:true, face:S.startFace
+  };
+  S.dist = null; S.predicted = null; S.confidence = 0; S.finished = false;
+  S.contacts = []; S.trail = [];
+  renderDist();
+  document.getElementById('simCount').textContent = String(S.simCount);
+}
+
+function advance(dtMs){
+  if(!S.running) return;
+  const dt = Math.min(dtMs, 120)/1000;
+  let steps = Math.round(dt/CFG.dt);
+  if(steps > 60) steps = 60;
+  const out = {contacts:0};
+  for(let i=0;i<steps;i++){
+    for(const s of S.sims) stepSim(s, CFG.dt, out);
+    S.simTime += CFG.dt;
+  }
+  if(out.contacts){
+    S.contacts.push({t:S.simTime, n:out.contacts});
+  }
+  // مسار المحاكاة المعروضة
+  const lead = S.sims[0];
+  if(lead && !lead.settled){
+    S.trail.push([lead.p[0], lead.p[1], lead.p[2]]);
+    if(S.trail.length > 90) S.trail.shift();
+  }
+  // لو كل المحاكاات استقرت
+  const done = S.sims.filter(s=>s.settled).length;
+  if(done === S.sims.length || (S.simTime - S.lastHit > 4.5 && done > S.sims.length*0.9)){
+    finishRun();
+  }
+}
+
+function finishRun(){
+  if(S.finished) return;
+  S.finished = true; S.running = false;
+  const counts = {1:0,2:0,3:0,4:0,5:0,6:0};
+  let unstable = 0;
+  for(const s of S.sims){
+    const f = s.settled ? s.face : topFace(s.q);
+    if(!s.settled) unstable++;
+    counts[f]++;
+  }
+  S.dist = counts;
+  let best=0, bestN=1;
+  for(let f=1;f<=6;f++){ if(counts[f] > best){ best=counts[f]; bestN=f; } }
+  S.predicted = bestN;
+  S.confidence = best/S.sims.length;
+  renderDist();
+  setState('predicted','تم التوقّع');
+  document.getElementById('vPred').textContent = String(bestN);
+  document.getElementById('vPredSub').textContent = 'ثقة ' + Math.round(S.confidence*100) + '% · ' + best + ' من ' + S.sims.length;
+  document.getElementById('btnStop').disabled = true;
+  chime();
+  updateTimeline();
+}
+
+/* ---------------- الصوت: الميكروفون وكشف الضربات ---------------- */
+const camEl = document.getElementById('cam');
+let audioCtx=null, analyser=null, micStream=null, micBuf=null, rafAudio=0;
+let env = [];           // عينة الغلاف الصوتي {t,v}
+let listenStart = 0;
+let listenTimeout = 0;
+
+function nowSec(){ return performance.now()/1000; }
+
+async function startMic(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setState('warn','المتصفح مش بيسمح بالميكروفون');
+    return false;
+  }
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(micStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.2;
+    micBuf = new Float32Array(analyser.fftSize);
+    src.connect(analyser);
+    return true;
+  }catch(e){
+    setState('warn','الميكروفون مقفول');
+    note('الميكروفون مقفول أو مش متاح. استخدم «رجّة بدون ميكروفون» — نفس المحاكاة بالظبط، بس الضربات بتتولّد من الموقع بدل ما تتسمع من الواقع.', true);
+    return false;
+  }
+}
+
+function stopMic(){
+  if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream=null; }
+  if(audioCtx){ audioCtx.close(); audioCtx=null; analyser=null; }
+}
+
+let baseline = 0.008, lastOnset = -1, hitRng = mulberry32(12345);
+
+function audioLoop(){
+  if(!analyser) return;
+  analyser.getFloatTimeDomainData(micBuf);
+  let sum=0;
+  for(let i=0;i<micBuf.length;i++) sum += micBuf[i]*micBuf[i];
+  const rms = Math.sqrt(sum/micBuf.length);
+  const t = S.simTime;
+  env.push({t, v:rms});
+  if(env.length > 4000) env.shift();
+  baseline = baseline*0.995 + rms*0.005;
+  const th = Math.max(0.018, baseline*2.6);
+  if(rms > th && (t - lastOnset) > 0.065){
+    lastOnset = t;
+    registerHit(t, rms);
+  }
+  if(nowSec() - listenStart > 6.5){
+    endListening();
+    return;
+  }
+  rafAudio = requestAnimationFrame(audioLoop);
+}
+
+function registerHit(t, amp){
+  S.hits.push({t, amp:amp||0.2});
+  S.lastHit = t;
+  const power = clamp((amp||0.2)*6, 0.6, 1.9);
+  for(const s of S.sims) kickSim(s, mulberry32(s.seed + Math.floor(t*1000)), power);
+  click(amp||0.2);
+  updateHud();
+}
+
+function endListening(){
+  cancelAnimationFrame(rafAudio);
+  stopMic();
+  if(S.mode==='mic') setState('run','بتحسب…');
+  // لو مفيش ضربات كفاية، ادي فرصة للمحاكاة تستقر
+  if(S.hits.length === 0){
+    for(let i=0;i<6;i++) registerHit(S.simTime + i*0.25, 0.15);
+  }
+  setTimeout(()=>{ if(!S.finished) finishRun(); }, 5200);
+}
+
+function startSynthetic(){
+  buildSims();
+  S.running = true; S.mode='tap';
+  setState('run','رجّة محاكاة');
+  note('دي رجّة مولّدة من الموقع، مش صوت حقيقي — الفيزياء والاحتمالات زي ما هي، بس الضربات مش متسمعة من الواقع.');
+  const rng = mulberry32(Date.now() & 0xffff);
+  const n = 8 + Math.floor(rng()*7);
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      if(!S.running) return;
+      registerHit(S.simTime, 0.25+rng()*0.5);
+    }, 140 + i*(260 + rng()*180));
+  }
+  setTimeout(()=>{ if(!S.finished) finishRun(); }, 140+n*420+2600);
+}
+
+/* ---------------- أصوات الموقع (توليد، مفيش ملفات) ---------------- */
+let actx=null;
+function ac(){
+  if(S.muted) return null;
+  if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(actx.state==='suspended') actx.resume();
+  return actx;
+}
+function click(amp){
+  const a = ac(); if(!a) return;
+  const dur = 0.045;
+  const buf = a.createBuffer(1, Math.ceil(a.sampleRate*dur), a.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length, 3);
+  const src = a.createBufferSource(); src.buffer = buf;
+  const bp = a.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value = 900+Math.random()*900; bp.Q.value=1.1;
+  const g = a.createGain(); g.gain.value = clamp(0.10+amp*0.5, 0.08, 0.4);
+  src.connect(bp); bp.connect(g); g.connect(a.destination); src.start();
+}
+function chime(){
+  const a = ac(); if(!a) return;
+  [523.25, 659.25, 783.99].forEach((f,i)=>{
+    const o=a.createOscillator(), g=a.createGain();
+    o.type='sine'; o.frequency.value=f;
+    const t0=a.currentTime + i*0.07;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(0.12,t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+0.5);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+0.55);
+  });
+}
+
+/* ---------------- الكاميرا وقراءة النرد ---------------- */
+const cv = document.createElement('canvas'); cv.width=320; cv.height=240;
+let camStream=null;
+
+async function openCam(){
+  if(camStream){ return true; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setState('warn','المتصفح مش بيسمح بالكاميرا'); return false;
+  }
+  try{
+    camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment', width:{ideal:1280}, height:{ideal:720}}});
+    camEl.srcObject = camStream;
+    await camEl.play().catch(()=>{});
+    document.getElementById('camOff').style.display='none';
+    document.getElementById('camTag').textContent = 'الكاميرا: شغالة';
+    document.getElementById('btnRead').disabled = false;
+    return true;
+  }catch(e){
+    document.getElementById('camTag').textContent = 'الكاميرا: مقفولة';
+    note('الكاميرا مش متاحة. اكتب الرقم اللي وقع من الأزرار — النتيجة والإحصائيات زي ما هي.', true);
+    return false;
+  }
+}
+
+function lumaAt(d,i){ return (d[i*4]*0.299 + d[i*4+1]*0.587 + d[i*4+2]*0.114); }
+
+function readDie(){
+  if(!camEl.videoWidth) return null;
+  const side = Math.min(camEl.videoWidth, camEl.videoHeight);
+  return analyzeFrame(camEl, (camEl.videoWidth-side)/2, (camEl.videoHeight-side)/2, side);
+}
+
+function analyzeFrame(src, sx, sy, sw, sh){
+  const W=cv.width, H=cv.height, c=cv.getContext('2d', {willReadFrequently:true});
+  c.drawImage(src, sx||0, sy||0, sw||src.width, sh||src.height, 0,0,W,H);
+  const img = c.getImageData(0,0,W,H);
+  const d = img.data, N=W*H;
+  const lum = new Uint8Array(N);
+  for(let i=0;i<N;i++) lum[i] = lumaAt(d,i);
+
+  // ١) أكبر منطقة فاتحة = وش النرد
+  const seen = new Uint8Array(N);
+  const stack = new Int32Array(N);
+  let best = null;
+  for(let i=0;i<N;i++){
+    if(seen[i] || lum[i] < 138) continue;
+    let sp=0; stack[sp++]=i; seen[i]=1;
+    let count=0, x0=W, x1=0, y0=H, y1=0;
+    while(sp>0){
+      const p = stack[--sp]; count++;
+      const x = p%W, y = (p-x)/W;
+      if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y;
+      if(x>0){ const q=p-1; if(!seen[q] && lum[q]>=138){ seen[q]=1; stack[sp++]=q; } }
+      if(x<W-1){ const q=p+1; if(!seen[q] && lum[q]>=138){ seen[q]=1; stack[sp++]=q; } }
+      if(y>0){ const q=p-W; if(!seen[q] && lum[q]>=138){ seen[q]=1; stack[sp++]=q; } }
+      if(y<H-1){ const q=p+W; if(!seen[q] && lum[q]>=138){ seen[q]=1; stack[sp++]=q; } }
+    }
+    if(!best || count > best.count) best = {count, x0,x1,y0,y1};
+  }
+  if(!best) return {ok:false, why:'مفيش وش فاتح في الصورة'};
+  const bw = best.x1-best.x0+1, bh = best.y1-best.y0+1;
+  if(bw < W*0.13 || bh < H*0.13) return {ok:false, why:'النرد صغير أوي في الصورة'};
+  const ar = bw/bh;
+  if(ar < 0.5 || ar > 2.0) return {ok:false, why:'الشكل مش مربع — قرّب الكاميرا من وش النرد'};
+
+  // ٢) النقط الغامقة جوه الوش
+  const area = bw*bh;
+  const seen2 = new Uint8Array(N);
+  const pips = [];
+  const darkTh = Math.min(110, (lum[best.x0 + (best.y0+ (bh>>1))*W] || 200)*0.55);
+  for(let y=best.y0; y<=best.y1; y++){
+    for(let x=best.x0; x<=best.x1; x++){
+      const p = y*W+x;
+      if(seen2[p] || lum[p] > darkTh) continue;
+      let sp=0; stack[sp++]=p; seen2[p]=1;
+      let cnt=0, px0=W,px1=0,py0=H,py1=0;
+      while(sp>0){
+        const q = stack[--sp]; cnt++;
+        const qx=q%W, qy=(q-qx)/W;
+        if(qx<px0)px0=qx; if(qx>px1)px1=qx; if(qy<py0)py0=qy; if(qy>py1)py1=qy;
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+          const nx=qx+dx, ny=qy+dy;
+          if(nx<best.x0||nx>best.x1||ny<best.y0||ny>best.y1) continue;
+          const r=ny*W+nx;
+          if(!seen2[r] && lum[r] <= darkTh){ seen2[r]=1; stack[sp++]=r; }
+        }
+      }
+      const w2=px1-px0+1, h2=py1-py0+1;
+      const fill = cnt/(w2*h2);
+      if(cnt >= 4 && cnt < area*0.05 && w2<=bw*0.42 && h2<=bh*0.42 && fill>0.45){
+        pips.push({x:(px0+px1)/2, y:(py0+py1)/2, r:Math.max(w2,h2)/2});
+      }
+    }
+  }
+  // النقط الكبيرة أوي أو المكررة بتتشال
+  const cleaned = pips.filter(p=>p.r >= 1.5);
+  const n = cleaned.length;
+  const coverage = best.count/area;
+  const ok = n>=1 && n<=6 && coverage>0.45;
+  return {
+    ok, pips:n, confidence: ok ? clamp(coverage*0.7 + (1-Math.abs(n-3.5)/6)*0.3, 0.2, 0.95) : 0.15,
+    why: ok ? '' : (n===0 ? 'مفيش نقط واضحة' : 'عدد النقط مش منطقي (' + n + ')'),
+    bbox:{x0:best.x0,y0:best.y0,w:bw,h:bh}, marks:cleaned
+  };
+}
+
+/* ---------------- شريط الزمن ---------------- */
+const tl = document.getElementById('tl');
+const tctx = tl.getContext('2d');
+function resizeTL(){
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  const r = tl.getBoundingClientRect();
+  tl.width = Math.max(1, Math.round(r.width*dpr));
+  tl.height = Math.max(1, Math.round(r.height*dpr));
+  tctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function updateTimeline(){
+  const r = tl.getBoundingClientRect();
+  const W=r.width, H=r.height;
+  tctx.clearRect(0,0,W,H);
+  const pad = 6, labW = 74;
+  const x0 = W - labW, x1 = 8;   // RTL: الزمن بيزيد شمال
+  const span = Math.max(6, S.simTime + 0.5);
+  const tx = t => x0 - (x0-x1) * (t/span);
+
+  const rows = [
+    {y: pad,          h: H*0.42, color:'#1f8f7a', label:'الصوت'},
+    {y: pad+H*0.44,   h: H*0.22, color:'#6b5bd6', label:'الضربات'},
+    {y: pad+H*0.68,   h: H*0.24, color:'#d9762b', label:'التلامس'}
+  ];
+  tctx.font = '11px "Segoe UI",Tahoma,sans-serif';
+  tctx.textAlign = 'right';
+  tctx.direction = 'rtl';
+  for(const rw of rows){
+    tctx.strokeStyle='rgba(120,112,96,.25)'; tctx.lineWidth=1;
+    tctx.beginPath(); tctx.moveTo(x1, rw.y+rw.h); tctx.lineTo(x0, rw.y+rw.h); tctx.stroke();
+    tctx.fillStyle='#6d675c';
+    tctx.fillText(rw.label, W-4, rw.y+rw.h*0.72);
+  }
+  // الغلاف الصوتي
+  if(env.length){
+    tctx.beginPath();
+    const base = rows[0].y + rows[0].h;
+    let started=false;
+    for(const e of env){
+      const px = tx(e.t), py = base - clamp(e.v*7,0,1)*rows[0].h;
+      if(!started){ tctx.moveTo(px,py); started=true; } else tctx.lineTo(px,py);
+    }
+    tctx.strokeStyle='rgba(31,143,122,.75)'; tctx.lineWidth=1.2; tctx.stroke();
+  }
+  // الضربات
+  tctx.strokeStyle='rgba(107,91,214,.9)';
+  for(const h of S.hits){
+    const px = tx(h.t);
+    tctx.beginPath();
+    tctx.moveTo(px, rows[1].y+2);
+    tctx.lineTo(px, rows[1].y+rows[1].h-2);
+    tctx.stroke();
+  }
+  // التلامسات
+  for(const c of S.contacts){
+    const px = tx(c.t);
+    const a = clamp(c.n/12, 0.15, 0.9);
+    tctx.strokeStyle='rgba(217,118,43,'+a.toFixed(2)+')';
+    tctx.beginPath();
+    tctx.moveTo(px, rows[2].y+2);
+    tctx.lineTo(px, rows[2].y+rows[2].h-2);
+    tctx.stroke();
+  }
+  // مؤشر الزمن
+  const px = tx(S.simTime);
+  tctx.strokeStyle='rgba(29,28,25,.55)'; tctx.lineWidth=1.4;
+  tctx.beginPath(); tctx.moveTo(px, pad); tctx.lineTo(px, H-pad); tctx.stroke();
+  document.getElementById('tlInfo').textContent = 'الضربات ' + S.hits.length + ' · التلامس ' + S.contacts.length;
+}
+
+/* ---------------- التوزيع والواجهة ---------------- */
+const distEl = document.getElementById('dist');
+function renderDist(){
+  distEl.innerHTML='';
+  for(let f=1;f<=6;f++){
+    const c = S.dist ? S.dist[f] : 0;
+    const total = S.sims.length || 1;
+    const pct = S.dist ? Math.round(c/total*100) : 0;
+    const el = document.createElement('div');
+    el.className = 'face' + (S.predicted===f ? ' top' : '') + (S.actual===f ? ' hit' : '');
+    el.innerHTML = '<div class="n">' + f + '</div><div class="p">' + (S.dist? pct+'%' : '—') + '</div>' +
+                   '<div class="c">' + (S.dist? c+'/'+total : '') + '</div>';
+    distEl.appendChild(el);
+  }
+}
+
+function setState(kind, text){
+  const chip = document.getElementById('chipState');
+  chip.textContent = text;
+  chip.className = 'chip' + (kind==='warn'?' warn':(kind==='bad'?' bad':''));
+}
+function note(text, warn){
+  const el = document.getElementById('modeNote');
+  el.textContent = text;
+  el.className = 'note' + (warn?' warn':'');
+}
+
+function updateHud(){
+  document.getElementById('hitCount').textContent = String(S.hits.length);
+  document.getElementById('clock').textContent = S.simTime.toFixed(2) + ' s';
+  const done = S.sims.filter(s=>s.settled).length;
+  document.getElementById('simMeta').textContent = 'بذرة ' + S.seed + ' · ' + done + '/' + S.sims.length + ' استقرت';
+}
+
+/* ---------------- الإحصائيات ---------------- */
+const STORE = 'nard.rounds.v1';
+let rounds = [];
+try{ rounds = JSON.parse(localStorage.getItem(STORE)||'[]') || []; }catch(e){ rounds = []; }
+
+function saveRounds(){ try{ localStorage.setItem(STORE, JSON.stringify(rounds.slice(-200))); }catch(e){} }
+
+function renderStats(){
+  const n = rounds.length;
+  const hits = rounds.filter(r=>r.match).length;
+  document.getElementById('kRounds').textContent = String(n);
+  document.getElementById('kHits').textContent = String(hits);
+  document.getElementById('kRate').textContent = n ? Math.round(hits/n*100) + '%' : '—';
+  const wrap = document.getElementById('roundsWrap');
+  if(!n){
+    wrap.innerHTML = '<div class="empty">مفيش جولات مسجلة.</div>';
+  }else{
+    let html = '<table><thead><tr><th>#</th><th>الضربات</th><th>توقّع</th><th>ثقة</th><th>حقيقي</th><th>الحكم</th></tr></thead><tbody>';
+    rounds.slice().reverse().slice(0,25).forEach((r,i)=>{
+      html += '<tr><td class="mono">' + (n-i) + '</td><td class="mono">' + r.hits + '</td>' +
+              '<td class="mono">' + r.pred + '</td><td class="mono">' + r.conf + '%</td>' +
+              '<td class="mono">' + r.actual + '</td>' +
+              '<td>' + (r.match ? '✓ صح' : '✗ غلط') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+  const sn = document.getElementById('statsNote');
+  if(n >= 1){
+    const rate = Math.round(hits/n*100);
+    let verdict;
+    if(n < 12) verdict = 'العدد لسه صغير — أي نسبة مش معناها حاجة قبل ما توصل لعدد جولات معقول.';
+    else if(rate <= 22) verdict = 'النسبة قريبة من فرصة الصدفة (١٦٫٧٪)، وده متوقع: المحاكاة مش بتعرف ظروف الرمية الحقيقية.';
+    else if(rate <= 34) verdict = 'النسبة أعلى من الصدفة شوية، ولسه مش كفاية عشان نقول إن المحاكاة بتتوقع فعلًا.';
+    else verdict = 'النسبة عالية، لكن جولة واحدة محظوظة أو ظروف رجّ متكررة ممكن تعمل كده — المحاكاة نفسها لسه تقريبية.';
+    sn.textContent = 'على ' + n + ' جولة: ' + hits + ' توقّع صح (' + rate + '٪) مقابل فرصة صدفة ١٦٫٧٪. ' + verdict;
+  }
+}
+
+function logRound(){
+  if(S.predicted==null || S.actual==null || S.roundLogged) return;
+  const match = S.predicted === S.actual;
+  rounds.push({
+    t: Date.now(), hits:S.hits.length, pred:S.predicted,
+    conf: Math.round(S.confidence*100), actual:S.actual, match, sims:S.sims.length
+  });
+  S.roundLogged = true;
+  saveRounds(); renderStats();
+  document.getElementById('vVerdict').textContent = match ? 'تطابق' : 'مختلف';
+  document.getElementById('vVerdictSub').textContent = match
+    ? 'التوقّع طلع هو الرقم الحقيقي'
+    : 'المحاكاة توقّعت ' + S.predicted + ' والواقع ' + S.actual;
+  if(match) chime();
+}
+
+/* ---------------- ربط الواجهة ---------------- */
+const actualBtns = document.getElementById('actualBtns');
+for(let f=1;f<=6;f++){
+  const b = document.createElement('button');
+  b.className='fbtn'; b.type='button'; b.textContent=String(f);
+  b.addEventListener('click', ()=>{
+    S.actual = f;
+    [...actualBtns.children].forEach(c=>c.classList.toggle('on', c===b));
+    document.getElementById('actualOut').textContent = 'الرقم: ' + f;
+    document.getElementById('vReal').textContent = String(f);
+    document.getElementById('vRealSub').textContent = 'اتكتب يدوي';
+    renderDist(); logRound();
+  });
+  actualBtns.appendChild(b);
+}
+
+document.getElementById('btnShake').addEventListener('click', async ()=>{
+  if(S.running) return;
+  buildSims();
+  S.hits=[]; S.contacts=[]; S.trail=[]; S.simTime=0; S.actual=null; S.roundLogged=false;
+  S.startFace = parseInt(document.getElementById('selStart').value,10);
+  document.getElementById('vPred').textContent='—'; document.getElementById('vPredSub').textContent='بيتحسب…';
+  document.getElementById('vReal').textContent='—'; document.getElementById('vRealSub').textContent='اقراه بعد الرجّة';
+  document.getElementById('vVerdict').textContent='—'; document.getElementById('vVerdictSub').textContent='بيتحدد بعد الجولة';
+  [...actualBtns.children].forEach(c=>c.classList.remove('on'));
+  const ok = await startMic();
+  if(!ok){ startSynthetic(); return; }
+  S.mode='mic'; S.running=true;
+  listenStart = nowSec();
+  setState('run','بيسمع الرجّة');
+  note('رجّ الكوب قدام الميكروفون ٥ ثواني. الضربات هتظهر بالبنفسجي، والمحاكاة بتتحرك معاها.');
+  audioLoop();
+  document.getElementById('btnStop').disabled = false;
+});
+
+document.getElementById('btnTap').addEventListener('click', ()=>{
+  if(S.running) return;
+  S.hits=[]; S.contacts=[]; S.trail=[]; S.simTime=0; S.actual=null; S.roundLogged=false;
+  S.startFace = parseInt(document.getElementById('selStart').value,10);
+  document.getElementById('btnStop').disabled = false;
+  startSynthetic();
+});
+
+document.getElementById('btnStop').addEventListener('click', ()=>{
+  cancelAnimationFrame(rafAudio);
+  stopMic();
+  if(S.running) finishRun();
+  document.getElementById('btnStop').disabled = true;
+});
+
+document.getElementById('btnCam').addEventListener('click', openCam);
+
+document.getElementById('btnRead').addEventListener('click', ()=>{
+  const res = readDie();
+  const out = document.getElementById('readOut');
+  if(!res || !res.ok){
+    out.textContent = (res && res.why) ? res.why : 'مقدرتش أقرا';
+    setState('warn','القراءة فشلت');
+    return;
+  }
+  out.textContent = 'قرأت: ' + res.pips + ' · ثقة ' + Math.round(res.confidence*100) + '%';
+  S.actual = res.pips;
+  [...actualBtns.children].forEach((c,i)=>c.classList.toggle('on', i+1===res.pips));
+  document.getElementById('actualOut').textContent = 'الرقم: ' + res.pips + ' (كاميرا)';
+  document.getElementById('vReal').textContent = String(res.pips);
+  document.getElementById('vRealSub').textContent = 'قراءة كاميرا · ثقة ' + Math.round(res.confidence*100) + '%';
+  renderDist(); logRound();
+});
+
+document.getElementById('selSims').addEventListener('change', e=>{
+  S.simCount = parseInt(e.target.value,10);
+  buildSims(); updateHud();
+});
+
+document.getElementById('selStart').addEventListener('change', e=>{
+  S.startFace = parseInt(e.target.value,10);
+  document.getElementById('startFace').textContent = String(S.startFace);
+  if(!S.running) buildSims();
+});
+
+document.getElementById('btnMute').addEventListener('click', e=>{
+  S.muted = !S.muted;
+  e.target.textContent = 'الصوت: ' + (S.muted?'مقفول':'شغال');
+});
+
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  rounds = []; saveRounds(); renderStats();
+  document.getElementById('vVerdict').textContent='—';
+  document.getElementById('vVerdictSub').textContent='بيتحدد بعد الجولة';
+});
+
+/* ---------------- الحلقة الرئيسية ---------------- */
+let lastTs = 0;
+function loop(ts){
+  if(!lastTs) lastTs = ts;
+  const dt = ts - lastTs; lastTs = ts;
+  advance(dt);
+  const sim = (S.running || S.finished) ? (S.sims[0] || null) : (S.preview || null);
+  render({sim, trail:S.trail, rim:S.rim, highlight: !!S.finished});
+  updateTimeline();
+  updateHud();
+  requestAnimationFrame(loop);
+}
+
+function init(){
+  resizeStage(); resizeTL();
+  buildSims();
+  renderStats();
+  renderDist();
+  setState('idle','جاهز');
+  updateHud();
+  requestAnimationFrame(loop);
+  window.addEventListener('resize', ()=>{ resizeStage(); resizeTL(); });
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) lastTs = 0; });
+  const q = new URLSearchParams(location.search);
+  if(q.has('selftest')){
+    setTimeout(()=>{
+      const r = window.__nard.selfTest(parseInt(q.get('selftest')||'10',10));
+      const pre = document.createElement('pre');
+      pre.id='selftest-out';
+      pre.textContent = JSON.stringify(r);
+      document.body.appendChild(pre);
+      document.title = 'selftest:' + r.filter(x=>x.settled===128 && x.sum===128 && !x.nan && !x.escaped && x.pred>=1 && x.pred<=6).length + '/' + r.length;
+    }, 100);
+  }
+  if(q.has('demo')){
+    setTimeout(()=>{
+      window.__nard.simulate(parseInt(q.get('hits')||'12',10), 128);
+      setTimeout(()=>{ window.__nard.fastForward(6); }, 500);
+    }, 250);
+  }
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+// هوك للاختبار الآلي
+window.__nard = {
+  get state(){ return {running:S.running, finished:S.finished, hits:S.hits.length,
+    sims:S.sims.length, settled:S.sims.filter(s=>s.settled).length,
+    dist:S.dist, predicted:S.predicted, confidence:S.confidence,
+    simTime:+S.simTime.toFixed(2), rounds:rounds.length}; },
+  simulate(hits, sims){
+    if(sims) { S.simCount = sims; document.getElementById('selSims').value = String(sims); }
+    buildSims();
+    S.hits=[]; S.contacts=[]; S.trail=[]; S.simTime=0; S.actual=null; S.roundLogged=false;
+    S.running = true;
+    for(let i=0;i<(hits||10);i++) registerHit(0.2 + i*0.25, 0.3+Math.random()*0.4);
+    return true;
+  },
+  fastForward(seconds){
+    const steps = Math.round((seconds||6)/CFG.dt);
+    const out = {contacts:0};
+    for(let i=0;i<steps;i++){
+      for(const s of S.sims) stepSim(s, CFG.dt, out);
+      S.simTime += CFG.dt;
+      if(out.contacts && i%4===0){ S.contacts.push({t:S.simTime, n:out.contacts}); out.contacts=0; }
+    }
+    finishRun();
+    return window.__nard.state;
+  },
+  topFaceOf(q){ return topFace(q); },
+  analyzeImage(dataUrl){
+    return new Promise(res=>{
+      const im = new Image();
+      im.onload = ()=>{ try{ res(analyzeFrame(im,0,0,im.width,im.height)); }catch(e){ res({ok:false, why:String(e)}); } };
+      im.onerror = ()=>res({ok:false, why:'image load error'});
+      im.src = dataUrl;
+    });
+  },
+  selfTest(n){
+    const out = [];
+    for(let k=0;k<(n||10);k++){
+      const hits = 6 + (k%10);
+      buildSims();
+      S.hits=[]; S.contacts=[]; S.simTime=0; S.running=true; S.roundLogged=false; S.actual=null;
+      for(let i=0;i<hits;i++) registerHit(0.2+i*0.3, 0.25 + ((k*7+i*13)%100)/180);
+      const steps = Math.round(8/CFG.dt);
+      const o = {contacts:0};
+      for(let i=0;i<steps;i++){
+        for(const s of S.sims) stepSim(s, CFG.dt, o);
+        S.simTime += CFG.dt;
+      }
+      finishRun();
+      const sum = S.dist ? Object.values(S.dist).reduce((x,y)=>x+y,0) : 0;
+      const nan = S.sims.some(s=>![s.p[0],s.p[1],s.p[2],s.q[0],s.q[1],s.q[2],s.q[3]].every(Number.isFinite));
+      const escaped = S.sims.some(s=>Math.hypot(s.p[0],s.p[2]) > CFG.cupR + 0.35 || s.p[1] > CFG.cupH + 0.35 || s.p[1] < -0.35);
+      out.push({hits, settled:S.sims.filter(s=>s.settled).length, sum, pred:S.predicted, conf:+(S.confidence*100).toFixed(1), dist:S.dist, nan, escaped});
+    }
+    return out;
+  },
+  readDie
+};
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوثيق — نرد · اختبار رجّ النرد · Eng Amer Karim</title>
+<meta name="description" content="توثيق معمل رجّ النرد: إيه اللي حقيقي في الموقع (كشف الضربات من الصوت، محاكاة فيزيائية بالدفع، مونت كارلو، قراءة النرد من الكاميرا) وإيه اللي تقديري أو مبسّط، والمعادلات، والاختبارات الفعلية، والحدود.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="التوثيق — نرد · اختبار رجّ النرد">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Nard/docs.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy","بشمهندس عامر كريم","Amer Karim","Eng. Amer Karim","عامر كريم","AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of hundreds of public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development","JavaScript","Physics simulations","Rigid body dynamics","Monte Carlo methods","Computer vision","Web Audio API","Educational technology"],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f1ea;--card:#fbf9f4;--line:#d8d2c4;--ink:#1d1c19;--mut:#6d675c;--teal:#1f8f7a;--green:#2f8a4f;--orange:#d9762b;--mono:"Consolas","SFMono-Regular","Courier New",monospace}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#fbf8f1 0%,var(--paper) 60%);color:var(--ink);
+ font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(244,241,234,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#155f52;text-decoration:none;background:#fff;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#155f52}
+p{color:#3c382f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 17px;margin:12px 0}
+ul,ol{color:#3c382f;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0;background:var(--card)}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efeae0;color:var(--mut);font-size:.84rem}
+code{background:#f1ede3;border:1px solid #ded7c7;border-radius:6px;padding:1px 6px;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+.eq{background:#f1ede3;border:1px solid #ded7c7;border-inline-start:3px solid var(--teal);border-radius:8px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:var(--mono);font-size:.9rem;overflow-x:auto}
+.note{background:#eef5f0;border:1px solid #cfe3d6;border-inline-start:3px solid var(--green);border-radius:8px;padding:11px 14px;color:#31543f;font-size:.92rem}
+.warn{background:#fdf2e4;border-color:#e8cfae;border-inline-start-color:var(--orange);color:#7a4a15}
+.bad{background:#f9e6e2;border-color:#e0b6ab;border-inline-start-color:#b8432f;color:#7d2f20}
+.num{direction:ltr;display:inline-block;font-family:var(--mono)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#155f52;text-decoration:none;margin-inline-end:12px}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للمعمل</a></div></header>
+<div class="wrap">
+<h1>توثيق معمل رجّ النرد</h1>
+<p class="sub">إيه اللي حقيقي في الموقع، إزاي اتحسب، وإيه اللي تقديري أو مبسّط — بالأرقام اللي اتقاست فعلًا.</p>
+
+<h2>الفكرة في سطرين</h2>
+<div class="card">
+<p>الضربات اللي بتتسمع من رجّ الكوب هي اللي بتحرّك مكعب في محاكاة فيزيائية. لما بنكرر نفس الرجّة ١٢٨ مرة باضطرابات مختلفة، بنطلع توزيع احتمالي للأوجه الستة، والوش اللي بيطلع أكتر هو «التوقّع».</p>
+<p>وبعدها بنشوف الحقيقة: الكاميرا بتقرأ وش النرد اللي وقع، أو الزائر بيكتبه. الموقع بيسجّل توقّعاته ويقارنها بفرصة الصدفة (١٦٫٧٪) بدل ما يدّعي إنه بيعرف الغيب.</p>
+</div>
+
+<h2>الفيديو الأصلي: إيه اللي فيه بالظبط</h2>
+<div class="card">
+<p>الفيديو مرجع الفكرة فيديو على فيسبوك (<span class="num">facebook.com/reel/1510603927832357</span>)، صفحة <b>Khader Galion</b>، ووصفه «الذكاء الاصطناعي Astra يتوقع نتيجة حجر النرد». مدته <span class="num">21.6</span> ثانية بمقاس <span class="num">720×880</span>.</p>
+<p>اللي بيظهر فيه: شاشتين — واحدة «REAL» فيها كاميرا حقيقية لكوب بلاستيك ونرد على أرضية سجاد، وواحدة «3D SIM» فيها كوب شبكي ومكعب بيدور ومسار برتقالي لحركته. تحتهم تلات صفوف: الصوت الحقيقي، الضربات المكتشفة، وتلامس المحاكاة. فوق في عداد «final top face · 128 sims» وتوزيع نسب للأوجه ١–٦، وفي آخر الفيديو «real top face 4» و«sim top face 4 · match».</p>
+<p>الفيديو مش بيوري كود ولا بيشرح طريقة الحساب. إحنا استنتجنا الفكرة من الشكل والقراءات اللي على الشاشة، وبنينا نسخة كاملة منها — مش نسخ للفيديو ولا كوده.</p>
+</div>
+
+<h2>١. إيه اللي حقيقي في الموقع</h2>
+<table>
+<thead><tr><th>الحاجة</th><th>إزاي بتشتغل فعلًا</th><th>حدودها</th></tr></thead>
+<tbody>
+<tr><td>كشف الضربات من الصوت</td><td>الميكروفون بيدخل على <code>Web Audio API</code>، بنحسب طاقة الصوت (RMS) كل فريم، وبالمقارنة مع خط أساس متحرّك بنكتشف لحظات الضرب بشرط إن يكون بينهم ٦٥ مللي ثانية على الأقل.</td><td>بيتأثر بالضوضاء. ممكن يعدّ ضربة مرتين أو يفوّت ضربة خفيفة.</td></tr>
+<tr><td>المحاكاة الفيزيائية</td><td>مكعب صلب جوه أسطوانة: جاذبية، سرعة خطية وزاوية، كواتيرنيون للاتجاه، وتصادم بالدفع (impulse) على ٨ رؤوس مع معامل ارتداد واحتكاك — خطوة <span class="num">1/240</span> ثانية.</td><td>تقريبية: مفيش عزم قصور للكوب، ولا احتكاك هواء، والتلامس نقطي على الرؤوس، والكوب مقفول بغطاء في المحاكاة عشان المكعب ميهربش.</td></tr>
+<tr><td>مونت كارلو (١٢٨ محاكاة)</td><td>كل ضربة بتتحوّل لدفعة، وكل محاكاة بتاخد اضطراب مختلف. التوزيع النهائي = عدد المحاكاات اللي وقف كل وش فوق فيها.</td><td>العدد قابل للتغيير (٣٢ / ٦٤ / ١٢٨). العدد الأكبر = توزيع أهدى، مش توقّع أدق.</td></tr>
+<tr><td>قراءة النرد من الكاميرا</td><td>بناخد فريم، بنحوّله رمادي، بندوّر على أكبر منطقة فاتحة (وش النرد)، وبعدين بنعدّ المكونات الغامقة المستديرة جواها = النقط.</td><td>رؤية حاسوب بسيطة مش موديل مدرّب. بتنجح مع إضاءة كويسة ووش واضح، وبتحتاج تصحيح يدوي في الظروف الصعبة.</td></tr>
+<tr><td>سجل النتائج والنسبة</td><td>كل جولة بتتسجل (توقّع، ثقة، حقيقي، تطابق) في <code>localStorage</code> على جهاز الزائر، والنسبة بتتحسب منها.</td><td>محلي بالكامل — مفيش سيرفر ولا حساب.</td></tr>
+<tr><td>صوت الموقع</td><td>كليكات وارتطامات ونغمة نتيجة بتتولّد بـ<code>OscillatorNode</code> و<code>AudioBuffer</code> — مفيش ملفات صوت.</td><td>ممكن تقفله من زر الصوت.</td></tr>
+</tbody>
+</table>
+
+<h2>٢. إيه اللي تقديري أو مبسّط</h2>
+<div class="card">
+<ul>
+<li><b>«التوقّع» مش معرفة.</b> المحاكاة مبتعرفش ظروف الرمية الحقيقية (سرعة الإيد، اتجاه الكوب، خشونة السجاد، الوزن الحقيقي للنرد). اللي بتعمله إنها تطلع احتمال، والاحتمال الأكبر هو «التوقّع».</li>
+<li><b>فيزياء مبسّطة:</b> الكوب ثابت في المحاكاة، والدفعات بتحاكي اهتزازه. المكعب مكعب مثالي، والاحتكاك ثابت، والتصادم بيتحسب على الرؤوس الثمانية بس.</li>
+<li><b>«الثقة»</b> = نسبة الوش الأعلى من إجمالي المحاكاات. في القياس اللي عملناه طلعت بين <span class="num">18%</span> و<span class="num">25%</span> (متوسط <span class="num">21.1%</span>) — يعني أفضل من الصدفة بحاجة بسيطة جدًا، مش «توقّع» قوي.</li>
+<li><b>وش البداية</b> في الإعدادات بيأثر على شكل المشهد قبل الرجّة بس. المحاكيات بتبدأ باتجاهات عشوائية لأن الرجّة الحقيقية بتمسح أثر البداية — ده اتأكد بالقياس (شوف قسم الاختبارات).</li>
+</ul>
+</div>
+
+<h2>٣. إيه اللي مش موجود — ومش بنعمله</h2>
+<div class="card">
+<ul>
+<li><b>مفيش ذكاء اصطناعي مدرّب.</b> مفيش شبكة عصبية ولا موديل بيتعلم. اللي موجود رياضيات فيزياء + إحصاء، ومكتوب هنا صريح.</li>
+<li><b>مفيش توقّع مضمون.</b> نرد حقيقي نظام فوضاي: فروق ميكرومترية بتغيّر النتيجة. أي حد بيقول إنه «بيعرف» الرقم قبل ما يقع بيبيع وهم.</li>
+<li><b>مفيش تخزين أو رفع للصوت والصورة.</b> الكاميرا والميكروفون بيتقرأوا في المتصفح، ومفيش أي بيانات بتتبعت لأي سيرفر.</li>
+<li><b>مفيش كاميرا أو ميكروفون من غير إذن.</b> المتصفح بيسأل الزائر، ولو رفض الموقع بيكمل: رجّة مولّدة من الموقع + كتابة الرقم يدويًا.</li>
+</ul>
+</div>
+
+<h2>٤. الموافقات والخصوصية</h2>
+<table>
+<thead><tr><th>الحاجة</th><th>الوضع</th></tr></thead>
+<tbody>
+<tr><td>الميكروفون</td><td>إذن من المتصفح لكل زيارة، وبيتقفل أول ما الرجّة تخلص.</td></tr>
+<tr><td>الكاميرا</td><td>إذن من المتصفح، وبتشتغل بس لما الزائر يدوس «افتح الكاميرا».</td></tr>
+<tr><td>تخزين النتائج</td><td><code>localStorage</code> على الجهاز — الزائر يقدر يمسحها بزر «صفّر السجل».</td></tr>
+<tr><td>سيرفر / حساب</td><td>مفيش. الموقع ملفات ثابتة على GitHub Pages.</td></tr>
+</tbody>
+</table>
+
+<h2>٥. المعادلات</h2>
+<h3>الحركة</h3>
+<div class="eq">v ← v + g·Δt          (g = 9.81 m/s² لأسفل)
+p ← p + v·Δt
+q ← normalize( q + ½·(0,ω)·q·Δt )</div>
+<h3>التصادم بالدفع (نقطة تلامس r، اتجاه n)</h3>
+<div class="eq">v_point = v + ω × r
+v_n     = v_point · n
+e       = 0.42  لو |v_n| ≥ 0.55  ،  وإلا 0   (منع الاهتزاز)
+j       = -(1+e)·v_n / (1/m + ((r×n)·(r×n))·I⁻¹)
+v      += j·n/m
+ω      += I⁻¹·(r × j·n)
+I       = 2·a²/3 · m        (مكعب منتظم، a = نصف الضلع)</div>
+<h3>الاحتكاك</h3>
+<div class="eq">v_t = v_point - (v_point·n)·n
+j_t = min( |v_t| / (1/m + ((r×t)·(r×t))·I⁻¹) ,  μ·|j| )      μ = 0.45</div>
+<h3>الوش الأعلى</h3>
+<div class="eq">face_top = argmax( (R(q)·n_face) · (0,1,0) )   لكل الأوجه الستة</div>
+<h3>الاحتمال والثقة</h3>
+<div class="eq">P(face) = عدد المحاكاات اللي وقف الوش فوق فيها / عدد المحاكاات
+prediction = argmax P(face)
+confidence = max P(face)</div>
+
+<h2>٦. طريقة الاستخدام</h2>
+<ol>
+<li>دوس <b>«ابدأ الرجّ بالميكروفون»</b> واسمح بالوصول، وارجّ الكوب قدام الميكروفون ٥ ثواني.</li>
+<li>هتشوف الضربات بتظهر بالبنفسجي، والمكعب بيتحرك في المحاكاة، والتوزيع بيتغيّر.</li>
+<li>لما المحاكيات تستقر، «توقّع المحاكاة» و«الثقة» بيظهروا.</li>
+<li>افتح الكاميرا وقرّبها من وش النرد ودوس <b>«اقرأ النرد من الكاميرا»</b>، أو اكتب الرقم من الأزرار.</li>
+<li>الموقع بيقارن ويسجّل. كرّر ١٥–٢٠ مرة وشوف النسبة بتستقر فين مقابل ١٦٫٧٪.</li>
+</ol>
+<p>مش عندك ميكروفون؟ زر <b>«رجّة بدون ميكروفون»</b> بيعمل نفس المحاكاة بضربات مولّدة — مفيد للتجربة، ومكتوب في الموقع إنها مش صوت حقيقي.</p>
+
+<h2>٧. الاختبارات اللي عملناها</h2>
+<div class="card">
+<p><b>اختبار المحاكاة (٤٠ جولة × ١٢٨ محاكاة = ٥٬١٢٠ محاكاة):</b></p>
+<ul>
+<li>كل المحاكيات استقرت: <span class="num">40/40</span> جولة، <span class="num">5120/5120</span> محاكاة.</li>
+<li>مجموع التوزيع دايمًا <span class="num">128</span> — مفيش نتيجة ضايعة.</li>
+<li>مفيش قيمة غير منتهية (<span class="num">NaN</span>) ولا مكعب خرج من الكوب.</li>
+<li>التوزيع الكلي للأوجه: <span class="num">16.3% · 16.9% · 16.5% · 17.1% · 17.4% · 15.8%</span> — قريب جدًا من المتساوي، يعني النموذج مش متحيّز لوش معين.</li>
+<li>الثقة: من <span class="num">18%</span> لـ <span class="num">25%</span>، متوسط <span class="num">21.1%</span>.</li>
+</ul>
+<p><b>اختبار قراءة الكاميرا:</b> ٦ صور نرد مرسومة صناعيًا (١–٦ نقط) بإضاءة وخلفية مختلفة، والقراءة طلعت صح <span class="num">6/6</span>، وصورة خلفية فاضية اترفضت صح. <span class="num">اختبار الصور الصناعية مش بديل عن تجربة نرد حقيقي في إضاءة البيت — ده لسه محتاج تجربة الزائر.</span></p>
+<p><b>العرض:</b> اتفحص على عرض <span class="num">1280</span> بكسل و<span class="num">390</span> بكسل — الأعمدة بتستوي فوق بعض على الموبايل، والكانفاس بيتقاس مع الشاشة.</p>
+</div>
+
+<div class="note warn"><b>ملاحظة أمانة:</b> الفيديو الأصلي أظهر تطابق (توقّع ٤ ووقع ٤). جولة واحدة متطابقة مش دليل على قدرة توقّع — احتمالها في نرد عادل ١ من ٦. الموقع بيعرض نسبته الحقيقية عشان الحكم يبقى من الأرقام مش من فيديو.</div>
+
+<h2>٨. الحدود</h2>
+<ul>
+<li>المحاكاة تقريبية، فالتوقّع عمليًا قريب من العشوائي. ده مش عيب في التنفيذ، ده طبيعة نرد حقيقي.</li>
+<li>قراءة الكاميرا بتحتاج وش النرد واضح ومضوّي كويس؛ الظل القوي أو انعكاس الضوء بيلخبطها.</li>
+<li>كشف الضربات بيتأثر بضجيج المكان؛ في مكان هادي النتيجة أفضل.</li>
+<li>كل حاجة بتشتغل في المتصفح — أجهزة قديمة أو متصفحات قديمة ممكن تبطأ مع ١٢٨ محاكاة (اختر ٣٢).</li>
+</ul>
+
+<h2>٩. المصادر</h2>
+<ul>
+<li>MDN — Web Audio API (<code>AnalyserNode.getFloatTimeDomainData</code>) و<code>getUserMedia</code>.</li>
+<li>طريقة الدفع في التصادم (impulse-based contact resolution) — الطريقة القياسية في محركات الأجسام الصلبة.</li>
+<li>طريقة مونت كارلو لتقدير التوزيع من عينات متكرّرة.</li>
+</ul>
+
+<div class="note">الفكرة من فيديو على فيسبوك لصفحة Khader Galion؛ التنفيذ والكود من Eng Amer Karim — من غير نسخ كود الفيديو (الفيديو نفسه مش بيوري كود).</div>
+</div>
+<footer class="wrap">
+<div><a href="index.html">المعمل</a><a href="https://eng-amer-karim.vercel.app/">الموقع الشخصي</a><a href="README.md">README</a><a href="https://github.com/amerkarimhm/Eng-Amer-Karim-Nard">الكود</a></div>
+</footer>
+</body>
+</html>
