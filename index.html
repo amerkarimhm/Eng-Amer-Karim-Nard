@@ -728,7 +728,7 @@ function advance(dtMs){
   }
   // لو كل المحاكاات استقرت
   const done = S.sims.filter(s=>s.settled).length;
-  if(done === S.sims.length || (S.simTime - S.lastHit > 4.5 && done > S.sims.length*0.9)){
+  if(done === S.sims.length || (S.simTime - S.lastHit > 7.5 && done >= S.sims.length*0.98)){
     finishRun();
   }
 }
